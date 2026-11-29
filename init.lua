@@ -91,7 +91,7 @@ vim.pack.add { 'https://github.com/neovim/nvim-lspconfig' }
 vim.lsp.enable { 'lua_ls', 'rust_analyzer', 'bashls', 'basedpyright' }
 
 if _G.is_mac then
-  vim.lsp.enable { 'vtsls', 'emmet_language_server', 'clangd', 'tailwindcss', 'sourcekit' }
+  vim.lsp.enable { 'vtsls', 'emmet_language_server', 'clangd', 'tailwindcss', 'sourcekit', 'tinymist' }
 end
 
 local last_current_line = false
@@ -211,8 +211,11 @@ require('oil').setup {
     'size',
   },
   delete_to_trash = true,
+  keymaps = {
+    ['<CR>'] = { 'actions.select', opts = { close = true } },
+  },
 }
-vim.keymap.set('n', '<leader>io', '<CMD>Oil --float<CR>', { desc = 'Open Oil' })
+vim.keymap.set('n', '-', '<CMD>Oil<CR>', { desc = 'Open parent directory' })
 
 vim.pack.add { 'https://github.com/ibhagwan/fzf-lua.git' }
 local fzf = require 'fzf-lua'
